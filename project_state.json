@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Mobile-first real-time chat application (iOS + Android) with authentication, 1:1 and group messaging, media attachments, chat management tools, notifications, search, and settings, following modern minimal UX/UI guidelines.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- App logo mark + wordmark, modern minimal, blue/purple gradient (app-logo.dim_512x512.png)\n- Splash screen background illustration, subtle abstract shapes, light version (splash-bg-light.dim_1170x2532.png)\n- Splash screen background illustration, subtle abstract shapes, dark version (splash-bg-dark.dim_1170x2532.png)\n- Onboarding illustration 1: chat bubbles + friendly minimal characters, light background (onboarding-1.dim_1200x800.png)\n- Onboarding illustration 2: group conversation motif, minimal flat style (onboarding-2.dim_1200x800.png)\n- Onboarding illustration 3: privacy/lock motif, minimal flat style (onboarding-3.dim_1200x800.png)\n- Default avatar set: 8 distinct minimal avatars, circular-friendly, transparent background (avatar-set.dim_1024x1024.png)\n- Group icon set: 8 minimal icons suitable for circles, transparent background (group-icon-set.dim_1024x1024.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-authentication-and-a-basic-onboarding-flow-2-3-screens-that-leads-users-into-the-app-after-successful-sign-in",
+      "title": "Implement Internet Identity authentication and a basic onboarding flow (2–3 screens) that leads users into the app after successful sign-in.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-user-profile-setup-and-editing-username-status-message-and-avatar-selection-use-generated-default-avatars-no-camera-capture-persist-profile-data-in-the-motoko-backend-keyed-by-principal",
+      "title": "Add user profile setup and editing: username, status message, and avatar selection (use generated default avatars; no camera capture). Persist profile data in the Motoko backend keyed by principal.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-1-1-chats-with-text-messages-stored-in-the-motoko-backend-near-real-time-via-periodic-refresh-not-websockets-send-messages-view-history-timestamps-and-basic-emoji-support-unicode",
+      "title": "Implement 1:1 chats with text messages stored in the Motoko backend (near-real-time via periodic refresh, not WebSockets): send messages, view history, timestamps, and basic emoji support (Unicode).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-group-chats-create-group-name-icon-add-remove-members-and-a-group-info-screen-showing-members-persist-groups-and-membership-in-the-backend",
+      "title": "Implement group chats: create group (name + icon), add/remove members, and a group info screen showing members. Persist groups and membership in the backend.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-core-chat-management-actions-for-text-messages-edit-sent-messages-delete-for-self-delete-for-everyone-author-only-reply-to-a-specific-message-and-pin-star-messages-per-user",
+      "title": "Add core chat management actions for text messages: edit sent messages, delete for self, delete for everyone (author-only), reply to a specific message, and pin/star messages per user.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-chat-list-home-with-search-and-filters-search-users-to-start-chats-search-chats-by-participant-group-name-and-filter-to-show-only-chats-with-unread-messages-keep-most-recently-active-chats-at-the-top",
+      "title": "Implement chat list (home) with search and filters: search users to start chats, search chats by participant/group name, and filter to show only chats with unread messages. Keep most recently active chats at the top.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-lightweight-delivery-read-tracking-suitable-for-a-polling-based-app-show-sent-vs-seen-per-chat-based-on-participants-last-read-message-index-time-include-privacy-toggles-to-disable-read-receipts-and-last-seen-display",
+      "title": "Add lightweight delivery/read tracking suitable for a polling-based app: show sent vs seen (per chat) based on participants’ last-read message index/time; include privacy toggles to disable read receipts and last-seen display.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-consistent-mobile-first-ui-using-tailwind-shadcn-components-following-the-provided-modern-minimal-chat-styling-guidance-rounded-corners-soft-shadows-consistent-spacing-with-light-dark-themes-and-a-blue-purple-gradient-primary",
+      "title": "Create a consistent mobile-first UI using Tailwind + shadcn components, following the provided modern minimal chat styling guidance (rounded corners, soft shadows, consistent spacing) with light/dark themes and a blue/purple gradient primary.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-required-static-images-logo-onboarding-illustrations-default-avatars-group-icons-in-the-frontend-as-static-assets-under-frontend-public-assets-generated-and-wire-them-into-the-ui",
+      "title": "Generate and include required static images (logo, onboarding illustrations, default avatars, group icons) in the frontend as static assets under frontend/public/assets/generated, and wire them into the UI.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build mobile-first real-time chat app (iOS + Android) per provided spec",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Authentication: email/password, phone OTP, Google sign-in, onboarding, profile setup",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "1:1 chat: real-time text, delivery/read receipts, typing indicator, online status, timestamps, emoji",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Media & attachments: send images/video/audio, in-chat camera capture, file sharing, voice notes with waveform UI",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Chat management: delete (me/everyone), edit, reply, forward, star/pin messages",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Group chats: create/manage groups, member admin controls, group info screen, mute notifications",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Notifications: push + in-app alerts, mute/unmute chats, custom tones",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Search & filters: search users/messages, filter unread, prioritize recent chats",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Settings: profile edit, privacy controls (last seen/read receipts), block/report, light/dark theme, logout",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "UX/UI: modern minimal design system + key screen flows/interactions (haptics, gestures, transitions, skeleton loaders)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Build a mobile-first chat MVP (Internet Identity auth, 1:1 + group messaging, modern UI)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,352 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Mobile-first chat MVP frontend (II auth, onboarding, profiles, 1:1 + group chat)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Internet Identity sign-in with an onboarding flow that routes users into the chat list after authentication.",
+      "acceptanceCriteria": [
+        "Unauthenticated users are prompted to sign in with Internet Identity.",
+        "After sign-in, first-time users see an onboarding flow (2–3 screens) with a skip option.",
+        "After onboarding completion/skip, the user is routed to the chat list."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the top-level app shell with routing and an auth/onboarding gate: (1) show Splash/Sign-in when not authenticated, (2) show Onboarding when authenticated but not completed, (3) otherwise route to Chat List. Use the selected authorization component patterns (Internet Identity via useInternetIdentity) to enforce login-before-data; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AuthGate.tsx",
+          "operation": "create",
+          "description": "Create an AuthGate wrapper that blocks access to app content when not authenticated and handles logout cache clearing via React Query (per selected authorization component guidance); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/SplashSignIn.tsx",
+          "operation": "create",
+          "description": "Create a mobile-first splash + sign-in screen that prompts Internet Identity login and displays the generated logo and themed splash backgrounds; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Onboarding.tsx",
+          "operation": "create",
+          "description": "Create a 2–3 screen onboarding flow with Skip and Continue actions; persist completion in localStorage and route to the chat list after completion/skip. Use shadcn-ui components for layout/buttons; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Profile setup/editing (username, status, avatar) with gating before messaging and persistence via backend profile calls.",
+      "acceptanceCriteria": [
+        "After first sign-in, users must set (or confirm) a username before sending messages.",
+        "Users can update username, status, and avatar from a Profile/Settings screen.",
+        "Profile data persists across reloads for the same Internet Identity principal."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for getCallerUserProfile/saveCallerUserProfile using useActor, including loading state behavior that avoids profile-setup UI flashing (per selected authorization component guidance); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProfileSetup.tsx",
+          "operation": "create",
+          "description": "Create a profile setup screen shown after first sign-in if no profile exists: username required, status optional, avatar selection from generated defaults; on save, continue to chat list. Compose shadcn-ui form components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Settings.tsx",
+          "operation": "create",
+          "description": "Create a Settings/Profile screen allowing users to edit username, status, avatar, and privacy toggles (read receipts, last seen) and to logout (clearing cached data). Use shadcn-ui components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/profile/AvatarPicker.tsx",
+          "operation": "create",
+          "description": "Create an avatar picker UI that uses the generated avatar sprite asset and exposes 8 default avatar options (no camera capture). Use shadcn-ui Dialog/Popover patterns as needed; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/profile/RequireUsernameGate.tsx",
+          "operation": "create",
+          "description": "Create a small guard component used by message composer/screens to prevent sending messages until a non-empty username is present, routing to ProfileSetup if needed; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "1:1 chat UI with polling refresh, message history, timestamps, and Unicode emoji support.",
+      "acceptanceCriteria": [
+        "Users can start a 1:1 chat by selecting another user from a user directory/search.",
+        "Users can send and receive text messages; messages display sender, content, and timestamp.",
+        "The chat view refreshes automatically at a reasonable interval (e.g., polling) to show new messages without manual reload."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useDirectMessages.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for getMessagesWithUser/sendMessage with a polling refetch interval suitable for near-real-time updates; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ChatView.tsx",
+          "operation": "create",
+          "description": "Create the 1:1 chat screen: render history with timestamps, sender identification, reply context (if present), and a composer that allows Unicode emoji. Use mobile-first layout and shadcn-ui primitives; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/chat/UserDirectorySheet.tsx",
+          "operation": "create",
+          "description": "Create a user directory/search UI for starting new 1:1 chats: search among known contacts (from existing chats/groups cached client-side) and support adding a user by principal string with profile lookup to satisfy 'search' behavior without exposing principals in normal UI. Use shadcn-ui Sheet/Dialog; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/chat/MessageComposer.tsx",
+          "operation": "create",
+          "description": "Create a message composer with send action, reply-to support (plumbed via props), and basic validations (non-empty). Keep content as plain text with Unicode emoji support; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/chat/MessageList.tsx",
+          "operation": "create",
+          "description": "Create a message list renderer with bubble styling, timestamps, and sender labeling suitable for mobile-first UI. Keep it generic for reuse by 1:1 and group chats; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Group chats UI: create group with icon, manage members, and view group info/members list.",
+      "acceptanceCriteria": [
+        "Users can create a group with a name and choose a generated icon.",
+        "Group creators can add and remove members from the group info screen.",
+        "Group chat messages are visible only to group members."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useGroups.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for group flows: getUserGroups/getGroupInfo/createGroup/addGroupMember/removeGroupMember/getGroupMessages/sendGroupMessage; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GroupCreate.tsx",
+          "operation": "create",
+          "description": "Create a group creation screen: name input, generated group icon picker, and member selection (from known contacts + principal lookup). Use shadcn-ui forms/dialogs; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GroupChatView.tsx",
+          "operation": "create",
+          "description": "Create the group chat screen using the shared MessageList/MessageComposer with polling refresh and reply support. Include a navigation link to Group Info; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GroupInfo.tsx",
+          "operation": "create",
+          "description": "Create a group info screen showing members and allowing creator-only add/remove member actions (UI should guard based on group.creator). Use shadcn-ui components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/groups/GroupIconPicker.tsx",
+          "operation": "create",
+          "description": "Create a group icon picker UI using the generated group icon sprite asset (8 options) for use in group creation and info screens; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Message action menu: edit, delete (self/everyone), reply, and per-user pin/star with persistence.",
+      "acceptanceCriteria": [
+        "A message action menu is available via long-press (or equivalent) on a message.",
+        "Authors can edit their own messages; the UI indicates the message was edited.",
+        "Delete for self hides the message only for the requesting user; delete for everyone removes it for all participants (author-only).",
+        "Reply shows a referenced snippet/link to the original message.",
+        "Pin/star state is per user and persists across reloads."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useMessageActions.ts",
+          "operation": "create",
+          "description": "Create hooks/mutations for editMessage/deleteMessageForSelf/deleteMessageForEveryone/pinMessage/unpinMessage/getPinnedMessages and cache updates for message lists; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/chat/MessageActionsMenu.tsx",
+          "operation": "create",
+          "description": "Create a long-press / context-menu message actions UI (edit, delete for me, delete for everyone when author, reply, pin/unpin). Use shadcn-ui DropdownMenu/ContextMenu components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/chat/ReplyPreview.tsx",
+          "operation": "create",
+          "description": "Create a reply preview/snippet component used in composer and message bubbles to show referenced content and enable jump-to-original behavior; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ChatView.tsx",
+          "operation": "modify",
+          "description": "Wire MessageActionsMenu into 1:1 message rows, support edit mode (inline or modal), apply edited indicator, support reply initiation, and pin/unpin state rendering. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GroupChatView.tsx",
+          "operation": "modify",
+          "description": "Wire MessageActionsMenu into group message rows with the same edit/delete/reply/pin behaviors, respecting author-only delete-for-everyone. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Chat list home with search, user search to start chats, unread-only filter, and recent sorting.",
+      "acceptanceCriteria": [
+        "Chat list is sorted by most recent message activity.",
+        "Users can search chats by name/participant.",
+        "Users can search for users to start new 1:1 chats.",
+        "An 'Unread' filter shows chats with unread messages only."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ChatList.tsx",
+          "operation": "create",
+          "description": "Create the chat list (home) screen: recent sorting (by last message timestamp), search chats by participant/group name, and an Unread filter. Provide entry points to start 1:1 chat (UserDirectorySheet) and to create a group. Use shadcn-ui list/input components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useChatList.ts",
+          "operation": "create",
+          "description": "Create a hook that derives a unified chat list model for rendering by combining known direct-chat partners (from local cache/history) and groups (via getUserGroups + getGroupInfo), and includes last activity + unread status; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register routes and navigation wiring for ChatList as the default post-onboarding route, plus routes to ChatView, GroupChatView, GroupCreate, GroupInfo, and Settings so no screens are orphaned; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Polling-friendly read tracking with seen indicators and privacy toggles for read receipts and last-seen display.",
+      "acceptanceCriteria": [
+        "For each chat, the backend stores per-user last-read position (or timestamp) and the UI uses it to mark messages as read/unread.",
+        "If read receipts are enabled, show a simple 'seen' indicator for the latest outgoing messages when appropriate.",
+        "If read receipts are disabled, the UI does not reveal seen status to others.",
+        "If last-seen is disabled, the UI does not display last activity time for that user."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useReadReceipts.ts",
+          "operation": "create",
+          "description": "Create hooks for getReadReceipts/updateReadReceipt and helpers to compute unread state per chat and seen status for latest outgoing messages, integrating with polling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ChatView.tsx",
+          "operation": "modify",
+          "description": "Update read receipt on entering/viewing a chat and as new messages arrive; render unread separators/indicators and a simple 'seen' indicator for the latest outgoing messages when allowed by privacy settings. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/GroupChatView.tsx",
+          "operation": "modify",
+          "description": "Apply the same read/unread tracking to group chats using chatOrGroupId for receipt keys, and respect read-receipt privacy toggles when rendering seen status. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Settings.tsx",
+          "operation": "modify",
+          "description": "Wire privacy toggles (showReadReceipts, showLastSeen) into the saved UserProfile, and ensure the UI conditionally hides seen/last-seen when disabled. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/chat/ChatHeader.tsx",
+          "operation": "create",
+          "description": "Create a reusable chat header that can show participant/group title and (when permitted) last-seen-style information, while hiding it when last-seen is disabled. Use shadcn-ui primitives; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Mobile-first Tailwind + shadcn UI with light/dark themes and consistent blue/purple gradient primary styling.",
+      "acceptanceCriteria": [
+        "App is usable on small screens first (mobile-first layout) and scales to desktop.",
+        "Light and dark theme are available and can be toggled in Settings.",
+        "Primary styling uses a blue/purple gradient consistently for key actions and sender bubbles.",
+        "Message bubbles, timestamps, and separators follow a clean, readable hierarchy."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global Tailwind base/style variables for light/dark themes (using class-based darkMode already configured) and define consistent spacing, rounded corners, and soft shadow defaults. Include CSS variables needed by shadcn-ui theming and introduce a reusable blue/purple gradient style token for primary actions and outgoing bubbles. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useTheme.ts",
+          "operation": "create",
+          "description": "Create a small theme hook/provider that persists theme (light/dark) to localStorage and toggles the document class accordingly, used by Settings. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Settings.tsx",
+          "operation": "modify",
+          "description": "Add a theme toggle control (light/dark) and ensure it applies app-wide, using shadcn-ui controls and the shared theme hook. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/MobileShell.tsx",
+          "operation": "create",
+          "description": "Create a consistent mobile-first layout wrapper with safe-area-friendly padding, max width for desktop, and consistent header/footer spacing for chat screens, composed using Tailwind + shadcn-ui; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Include generated static images under frontend/public/assets/generated and wire them into splash, onboarding, and pickers.",
+      "acceptanceCriteria": [
+        "All generated images exist under frontend/public/assets/generated and are referenced directly by the frontend (not served from the backend).",
+        "Splash screen shows the generated logo.",
+        "Onboarding screens use the generated illustrations.",
+        "Profile avatar picker includes generated default avatar options and group icon options."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/app-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add generated static asset: frontend/public/assets/generated/app-logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/splash-bg-light.dim_1170x2532.png",
+          "operation": "create",
+          "description": "Add generated static asset: frontend/public/assets/generated/splash-bg-light.dim_1170x2532.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/splash-bg-dark.dim_1170x2532.png",
+          "operation": "create",
+          "description": "Add generated static asset: frontend/public/assets/generated/splash-bg-dark.dim_1170x2532.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/onboarding-1.dim_1200x800.png",
+          "operation": "create",
+          "description": "Add generated static asset: frontend/public/assets/generated/onboarding-1.dim_1200x800.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/onboarding-2.dim_1200x800.png",
+          "operation": "create",
+          "description": "Add generated static asset: frontend/public/assets/generated/onboarding-2.dim_1200x800.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/onboarding-3.dim_1200x800.png",
+          "operation": "create",
+          "description": "Add generated static asset: frontend/public/assets/generated/onboarding-3.dim_1200x800.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/avatar-set.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add generated static asset: frontend/public/assets/generated/avatar-set.dim_1024x1024.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/group-icon-set.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add generated static asset: frontend/public/assets/generated/group-icon-set.dim_1024x1024.png."
+        },
+        {
+          "path": "frontend/src/pages/SplashSignIn.tsx",
+          "operation": "modify",
+          "description": "Wire generated assets into the splash/sign-in UI: use frontend/public/assets/generated/app-logo.dim_512x512.png, frontend/public/assets/generated/splash-bg-light.dim_1170x2532.png, and frontend/public/assets/generated/splash-bg-dark.dim_1170x2532.png. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Onboarding.tsx",
+          "operation": "modify",
+          "description": "Wire generated onboarding illustrations into the onboarding screens: frontend/public/assets/generated/onboarding-1.dim_1200x800.png, onboarding-2.dim_1200x800.png, onboarding-3.dim_1200x800.png. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/profile/AvatarPicker.tsx",
+          "operation": "modify",
+          "description": "Use frontend/public/assets/generated/avatar-set.dim_1024x1024.png to present 8 default avatar choices in the picker. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/groups/GroupIconPicker.tsx",
+          "operation": "modify",
+          "description": "Use frontend/public/assets/generated/group-icon-set.dim_1024x1024.png to present 8 group icon choices in group creation/info. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

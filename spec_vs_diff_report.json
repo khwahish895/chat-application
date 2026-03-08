@@ -1,0 +1,117 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T14:29:26.231Z",
+  "summary": "Diff adds a Motoko backend actor with profiles, direct/group messages, groups/membership, pinning, deletions, and read-receipt structures, plus a mobile-first React UI with Internet Identity auth gating (splash → onboarding → profile setup → chat list), chat/group views with polling, and message action UI (reply/edit/delete/pin). Several requirements cannot be fully confirmed from the truncated/omitted diff (notably generated image assets, unread filtering/sorting by recent activity, privacy toggles + seen indicator behavior, and full group member management UI).",
+  "missing_requirements": [
+    {
+      "id": "REQ-4",
+      "requirement": "Group creators can add and remove members from the group info screen.",
+      "reason": "Hooks for group membership changes appear (e.g., useAddGroupMember in useQueries.ts), and GroupChatView opens a GroupInfo sheet, but the actual GroupInfo screen implementation and remove-member UI/logic are not shown in the provided diff summary (truncated/omitted), so this AC cannot be verified.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/GroupChatView.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Delete for self hides the message only for the requesting user; delete for everyone removes it for all participants (author-only).",
+      "reason": "The message actions menu includes delete-for-self and delete-for-everyone mutations, and the backend has deletedMessages/deletedForEveryone fields, but MessageList renders message.content unconditionally with no visible handling to hide messages deleted-for-self or display a deleted-for-everyone placeholder; backend enforcement is also truncated, so end-to-end behavior is not verifiable.",
+      "evidence": [
+        "frontend/src/components/chat/MessageActionsMenu.tsx",
+        "frontend/src/components/chat/MessageList.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Chat list supports an 'Unread' filter showing only chats with unread messages.",
+      "reason": "ChatList has showUnreadOnly state, but in the visible code it is not applied to filteredChats/filteredGroups, and there is no shown unread computation from read receipts or message state; unread-only filtering is therefore not evidenced.",
+      "evidence": [
+        "frontend/src/pages/ChatList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Chat list is sorted by most recent message activity (most recently active chats at the top).",
+      "reason": "ChatList sorts by a localStorage-based recent_chats timestamp updated on selection, not by actual last message activity from the backend. There is no visible backend query for last message times for DMs, so the stated sorting requirement is not fully implemented/verified.",
+      "evidence": [
+        "frontend/src/pages/ChatList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Privacy toggles to disable read receipts and last-seen display; UI must respect toggles (no seen status or last activity when disabled).",
+      "reason": "UserProfile includes showReadReceipts/showLastSeen in backend/main.mo, and ChatView calls useGetReadReceipts/useUpdateReadReceipt, but the Settings UI and any conditional logic to suppress seen/last-seen display based on those toggles are not shown in the diff summary (likely in omitted/truncated files).",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/ChatView.tsx"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Show a simple 'seen' indicator for latest outgoing messages when appropriate (when read receipts enabled).",
+      "reason": "Although ChatView fetches read receipts, MessageList rendering shown does not include any sent/seen indicator. Without additional UI evidence (possibly in truncated sections), this AC is not met/verified.",
+      "evidence": [
+        "frontend/src/pages/ChatView.tsx",
+        "frontend/src/components/chat/MessageList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Generate/include all required static images under frontend/public/assets/generated and wire them into the UI (logo, splash bg light/dark, onboarding illustrations, avatar set, group icon set).",
+      "reason": "The UI references avatar-set and group-icon-set images via /assets/generated/... paths, but the diff summary does not show any added files under frontend/public/assets/generated (binary assets are omitted), and there is no evidence of the specific required files (logo, splash backgrounds, onboarding illustrations) existing and being wired (SplashSignIn/Onboarding pages not shown).",
+      "evidence": [
+        "frontend/src/components/profile/AvatarPicker.tsx",
+        "frontend/src/components/groups/GroupIconPicker.tsx",
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Admin/authorization initialization via a secret URL parameter (caffeineAdminToken) and access-control mixins on the backend.",
+      "reason": "BuildRequest does not request an admin secret token mechanism, URL-param based privilege escalation, or additional authorization framework beyond Internet Identity authentication. This introduces extra auth/role infrastructure not specified.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/chat/ChatHeader.tsx",
+    "frontend/src/components/chat/MessageActionsMenu.tsx",
+    "frontend/src/components/chat/MessageComposer.tsx",
+    "frontend/src/components/chat/MessageList.tsx",
+    "frontend/src/components/chat/ReplyPreview.tsx",
+    "frontend/src/components/chat/UserDirectorySheet.tsx",
+    "frontend/src/components/groups/GroupIconPicker.tsx",
+    "frontend/src/components/profile/AvatarPicker.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useCurrentUserProfile.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useTheme.tsx",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/ChatList.tsx",
+    "frontend/src/pages/ChatView.tsx",
+    "frontend/src/pages/GroupChatView.tsx",
+    "frontend/src/pages/GroupCreate.tsx",
+    "frontend/src/pages/GroupInfo.tsx",
+    "frontend/src/pages/Onboarding.tsx",
+    "frontend/src/pages/ProfileSetup.tsx",
+    "frontend/src/pages/Settings.tsx",
+    "frontend/src/pages/SplashSignIn.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-internet-identity-authentication-and-a-basic-onboarding-flow-2-3-screens-that-leads-users-into-the-app-after-successful-sign-in",
+      "featureTitle": "Implement Internet Identity authentication and a basic onboarding flow (2–3 screens) that leads users into the app after successful sign-in.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Onboarding.tsx",
+        "frontend/src/pages/SplashSignIn.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-user-profile-setup-and-editing-username-status-message-and-avatar-selection-use-generated-default-avatars-no-camera-capture-persist-profile-data-in-the-motoko-backend-keyed-by-principal",
+      "featureTitle": "Add user profile setup and editing: username, status message, and avatar selection (use generated default avatars; no camera capture). Persist profile data in the Motoko backend keyed by principal.",
+      "files": [
+        "frontend/src/components/profile/AvatarPicker.tsx",
+        "frontend/src/hooks/useCurrentUserProfile.ts",
+        "frontend/src/pages/ProfileSetup.tsx",
+        "frontend/src/pages/Settings.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-1-1-chats-with-text-messages-stored-in-the-motoko-backend-near-real-time-via-periodic-refresh-not-websockets-send-messages-view-history-timestamps-and-basic-emoji-support-unicode",
+      "featureTitle": "Implement 1:1 chats with text messages stored in the Motoko backend (near-real-time via periodic refresh, not WebSockets): send messages, view history, timestamps, and basic emoji support (Unicode).",
+      "files": [
+        "frontend/src/components/chat/MessageComposer.tsx",
+        "frontend/src/components/chat/MessageList.tsx",
+        "frontend/src/components/chat/UserDirectorySheet.tsx",
+        "frontend/src/pages/ChatView.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-group-chats-create-group-name-icon-add-remove-members-and-a-group-info-screen-showing-members-persist-groups-and-membership-in-the-backend",
+      "featureTitle": "Implement group chats: create group (name + icon), add/remove members, and a group info screen showing members. Persist groups and membership in the backend.",
+      "files": [
+        "frontend/src/components/groups/GroupIconPicker.tsx",
+        "frontend/src/pages/GroupChatView.tsx",
+        "frontend/src/pages/GroupCreate.tsx",
+        "frontend/src/pages/GroupInfo.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-core-chat-management-actions-for-text-messages-edit-sent-messages-delete-for-self-delete-for-everyone-author-only-reply-to-a-specific-message-and-pin-star-messages-per-user",
+      "featureTitle": "Add core chat management actions for text messages: edit sent messages, delete for self, delete for everyone (author-only), reply to a specific message, and pin/star messages per user.",
+      "files": [
+        "frontend/src/components/chat/MessageActionsMenu.tsx",
+        "frontend/src/components/chat/ReplyPreview.tsx",
+        "frontend/src/pages/ChatView.tsx",
+        "frontend/src/pages/GroupChatView.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-chat-list-home-with-search-and-filters-search-users-to-start-chats-search-chats-by-participant-group-name-and-filter-to-show-only-chats-with-unread-messages-keep-most-recently-active-chats-at-the-top",
+      "featureTitle": "Implement chat list (home) with search and filters: search users to start chats, search chats by participant/group name, and filter to show only chats with unread messages. Keep most recently active chats at the top.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ChatList.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-lightweight-delivery-read-tracking-suitable-for-a-polling-based-app-show-sent-vs-seen-per-chat-based-on-participants-last-read-message-index-time-include-privacy-toggles-to-disable-read-receipts-and-last-seen-display",
+      "featureTitle": "Add lightweight delivery/read tracking suitable for a polling-based app: show sent vs seen (per chat) based on participants’ last-read message index/time; include privacy toggles to disable read receipts and last-seen display.",
+      "files": [
+        "frontend/src/components/chat/ChatHeader.tsx",
+        "frontend/src/pages/ChatView.tsx",
+        "frontend/src/pages/GroupChatView.tsx",
+        "frontend/src/pages/Settings.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-consistent-mobile-first-ui-using-tailwind-shadcn-components-following-the-provided-modern-minimal-chat-styling-guidance-rounded-corners-soft-shadows-consistent-spacing-with-light-dark-themes-and-a-blue-purple-gradient-primary",
+      "featureTitle": "Create a consistent mobile-first UI using Tailwind + shadcn components, following the provided modern minimal chat styling guidance (rounded corners, soft shadows, consistent spacing) with light/dark themes and a blue/purple gradient primary.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/src/pages/Settings.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-required-static-images-logo-onboarding-illustrations-default-avatars-group-icons-in-the-frontend-as-static-assets-under-frontend-public-assets-generated-and-wire-them-into-the-ui",
+      "featureTitle": "Generate and include required static images (logo, onboarding illustrations, default avatars, group icons) in the frontend as static assets under frontend/public/assets/generated, and wire them into the UI.",
+      "files": [
+        "frontend/src/components/groups/GroupIconPicker.tsx",
+        "frontend/src/components/profile/AvatarPicker.tsx",
+        "frontend/src/pages/Onboarding.tsx",
+        "frontend/src/pages/SplashSignIn.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

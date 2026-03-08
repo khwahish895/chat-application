@@ -1,0 +1,242 @@
+{
+  "kind": "build_request",
+  "title": "Build a mobile-first chat MVP (Internet Identity auth, 1:1 + group messaging, modern UI)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement Internet Identity authentication and a basic onboarding flow (2–3 screens) that leads users into the app after successful sign-in.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2"
+        ],
+        "quotes": [
+          "built this",
+          "Chat Application – Feature + UX/UI Prompt"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated users are prompted to sign in with Internet Identity.",
+        "After sign-in, first-time users see an onboarding flow (2–3 screens) with a skip option.",
+        "After onboarding completion/skip, the user is routed to the chat list."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add user profile setup and editing: username, status message, and avatar selection (use generated default avatars; no camera capture). Persist profile data in the Motoko backend keyed by principal.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Profile setup: photo, username, status",
+          "Settings: Profile edit"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After first sign-in, users must set (or confirm) a username before sending messages.",
+        "Users can update username, status, and avatar from a Profile/Settings screen.",
+        "Profile data persists across reloads for the same Internet Identity principal."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement 1:1 chats with text messages stored in the Motoko backend (near-real-time via periodic refresh, not WebSockets): send messages, view history, timestamps, and basic emoji support (Unicode).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "One-to-One Chat: Real-time text messaging",
+          "Message timestamps",
+          "Emoji support"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can start a 1:1 chat by selecting another user from a user directory/search.",
+        "Users can send and receive text messages; messages display sender, content, and timestamp.",
+        "The chat view refreshes automatically at a reasonable interval (e.g., polling) to show new messages without manual reload."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement group chats: create group (name + icon), add/remove members, and a group info screen showing members. Persist groups and membership in the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Group Chats: Create groups with name and icon",
+          "Add / remove members",
+          "Group info screen"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can create a group with a name and choose a generated icon.",
+        "Group creators can add and remove members from the group info screen.",
+        "Group chat messages are visible only to group members."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add core chat management actions for text messages: edit sent messages, delete for self, delete for everyone (author-only), reply to a specific message, and pin/star messages per user.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Chat Management: Delete message (for me / for everyone)",
+          "Edit sent messages",
+          "Reply to specific messages",
+          "Star / pin important messages"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A message action menu is available via long-press (or equivalent) on a message.",
+        "Authors can edit their own messages; the UI indicates the message was edited.",
+        "Delete for self hides the message only for the requesting user; delete for everyone removes it for all participants (author-only).",
+        "Reply shows a referenced snippet/link to the original message.",
+        "Pin/star state is per user and persists across reloads."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement chat list (home) with search and filters: search users to start chats, search chats by participant/group name, and filter to show only chats with unread messages. Keep most recently active chats at the top.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Home / Chat List: Top search bar",
+          "Search & Filters: Search users, Filter unread chats, Recent chats on top"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Chat list is sorted by most recent message activity.",
+        "Users can search chats by name/participant.",
+        "Users can search for users to start new 1:1 chats.",
+        "An 'Unread' filter shows chats with unread messages only."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add lightweight delivery/read tracking suitable for a polling-based app: show sent vs seen (per chat) based on participants’ last-read message index/time; include privacy toggles to disable read receipts and last-seen display.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Message delivery & read receipts",
+          "Online/offline status",
+          "Privacy controls (last seen, read receipts)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "For each chat, the backend stores per-user last-read position (or timestamp) and the UI uses it to mark messages as read/unread.",
+        "If read receipts are enabled, show a simple 'seen' indicator for the latest outgoing messages when appropriate.",
+        "If read receipts are disabled, the UI does not reveal seen status to others.",
+        "If last-seen is disabled, the UI does not display last activity time for that user."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create a consistent mobile-first UI using Tailwind + shadcn components, following the provided modern minimal chat styling guidance (rounded corners, soft shadows, consistent spacing) with light/dark themes and a blue/purple gradient primary.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Clean, modern, minimal",
+          "Rounded corners",
+          "Soft shadows",
+          "Primary: Blue or Purple gradient",
+          "Theme selection (light / dark)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App is usable on small screens first (mobile-first layout) and scales to desktop.",
+        "Light and dark theme are available and can be toggled in Settings.",
+        "Primary styling uses a blue/purple gradient consistently for key actions and sender bubbles.",
+        "Message bubbles, timestamps, and separators follow a clean, readable hierarchy."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Generate and include required static images (logo, onboarding illustrations, default avatars, group icons) in the frontend as static assets under frontend/public/assets/generated, and wire them into the UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2"
+        ],
+        "quotes": [
+          "built this",
+          "Splash Screen: App logo centered",
+          "Onboarding: 3 swipe screens (icons + short text)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All generated images exist under frontend/public/assets/generated and are referenced directly by the frontend (not served from the backend).",
+        "Splash screen shows the generated logo.",
+        "Onboarding screens use the generated illustrations.",
+        "Profile avatar picker includes generated default avatar options and group icon options."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui or the immutable hook/entry paths listed in SYSTEM_CONTEXT; compose them from other files instead.",
+    "All user-facing text must be in English.",
+    "No external databases or third-party auth providers; authentication must use Internet Identity only.",
+    "No WebSockets/push notifications; new messages must be fetched via polling/refresh."
+  ],
+  "nonGoals": [
+    "Phone number OTP login.",
+    "Google sign-in.",
+    "True real-time typing indicators and real-time online/offline presence.",
+    "Push notifications and custom notification tones.",
+    "Media uploads (images/videos/audio), in-chat camera capture, file sharing (PDF/docs), and voice notes with waveform UI.",
+    "End-to-end encryption.",
+    "AI assistant features.",
+    "Haptic feedback (not reliably available in web environment)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "App logo mark + wordmark, modern minimal, blue/purple gradient (app-logo.dim_512x512.png)",
+      "Splash screen background illustration, subtle abstract shapes, light version (splash-bg-light.dim_1170x2532.png)",
+      "Splash screen background illustration, subtle abstract shapes, dark version (splash-bg-dark.dim_1170x2532.png)",
+      "Onboarding illustration 1: chat bubbles + friendly minimal characters, light background (onboarding-1.dim_1200x800.png)",
+      "Onboarding illustration 2: group conversation motif, minimal flat style (onboarding-2.dim_1200x800.png)",
+      "Onboarding illustration 3: privacy/lock motif, minimal flat style (onboarding-3.dim_1200x800.png)",
+      "Default avatar set: 8 distinct minimal avatars, circular-friendly, transparent background (avatar-set.dim_1024x1024.png)",
+      "Group icon set: 8 minimal icons suitable for circles, transparent background (group-icon-set.dim_1024x1024.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [
+      "Build a mobile-first chat MVP on the Internet Computer with Internet Identity authentication and stored messages."
+    ],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for all user-facing text.",
+      "Prefer modern minimal UI with rounded corners, soft shadows, and blue/purple gradient primary color."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [
+      "Acknowledge platform constraints: polling-based updates instead of true real-time; no OTP/Google sign-in; no push notifications; no media uploads in MVP."
+    ],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
